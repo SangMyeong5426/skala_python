@@ -215,7 +215,7 @@ PostgreSQL에서 파일 번호 순서대로 실행한다. 실행 위치와 주�
 
 | 문서 | 내용 |
 | --- | --- |
-| 폴더별 `README.md`(실습 1~5, 종합실습 1~3, 추가 과제 1·2) | 실행 방법, 실행 결과 화면, 체크포인트 충족 여부, 잘된 점과 아쉬운 점 |
+| 폴더별 `README.md`(실습 1\~5, 종합실습 1\~3, 추가 과제 1·2) | 실행 방법, 실행 결과 화면, 체크포인트 충족 여부, 잘된 점과 아쉬운 점 |
 | [`db01 보고서`](db01_academic_management/report/academic_report.md) | 요구사항, 테이블 구성, ERD, 접속 확인, 쿼리 결과 |
 | [`db02 보고서`](db02_campushub_join_lab/report/campushub_report.md) | 25개 문항의 쿼리와 결과 |
 | [`db03 보고서`](db03_ecommerce_lab/report/report.md), [`옵티마이저 조사`](db03_ecommerce_lab/report/optimizer_report.md) | 문항별 튜닝 전후 비교, DBMS별 옵티마이저 비교 |
