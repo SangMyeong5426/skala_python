@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>skala_python 개발 타임라인</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; background: #0D1117; color: #E6E6EA; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1080px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: #A1A1AA; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif; font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; color: #E6E6EA; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">개발 타임라인 · skala_python</p>
+    <h1>skala_python 개발 타임라인</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 616" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="timeline-dark-title timeline-dark-desc">
+        <title id="timeline-dark-title">skala_python 개발 타임라인</title>
+        <desc id="timeline-dark-desc">2026년 7월 20일 첫 커밋부터 11월 17일까지 Python 실습, 종합실습, 추가 과제, 수업 실습, SQL 실습, 설정·문서 레인의 커밋 22건을 날짜 축에 놓은 gantt 그림.</desc>
+        <defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#A1A1AA"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#CFA3D3"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#7EA6F5"/></marker></defs>
+        <rect width="100%" height="100%" fill="#0D1117"/>
+        <line x1="264.0" y1="108" x2="264.0" y2="500" stroke="rgba(230,230,234,0.12)" stroke-width="0.8"/>
+        <line x1="336.9" y1="108" x2="336.9" y2="500" stroke="rgba(230,230,234,0.12)" stroke-width="0.8"/>
+        <line x1="409.8" y1="108" x2="409.8" y2="500" stroke="rgba(230,230,234,0.12)" stroke-width="0.8"/>
+        <line x1="482.7" y1="108" x2="482.7" y2="500" stroke="rgba(230,230,234,0.12)" stroke-width="0.8"/>
+        <line x1="555.6" y1="108" x2="555.6" y2="500" stroke="rgba(230,230,234,0.12)" stroke-width="0.8"/>
+        <rect x="628.4" y="124" width="72.9" height="376" fill="rgba(230,230,234,0.04)"/>
+        <line x1="628.4" y1="108" x2="628.4" y2="500" stroke="rgba(230,230,234,0.12)" stroke-width="0.8"/>
+        <rect x="701.3" y="124" width="72.9" height="376" fill="rgba(230,230,234,0.04)"/>
+        <line x1="701.3" y1="108" x2="701.3" y2="500" stroke="rgba(230,230,234,0.12)" stroke-width="0.8"/>
+        <line x1="774.2" y1="108" x2="774.2" y2="500" stroke="rgba(230,230,234,0.12)" stroke-width="0.8"/>
+        <line x1="847.1" y1="108" x2="847.1" y2="500" stroke="rgba(230,230,234,0.12)" stroke-width="0.8"/>
+        <line x1="264.0" y1="124" x2="847.1" y2="124" stroke="rgba(230,230,234,0.12)" stroke-width="0.8"/>
+        <line x1="887.1" y1="108" x2="887.1" y2="500" stroke="rgba(230,230,234,0.12)" stroke-width="0.8"/>
+        <line x1="960.0" y1="108" x2="960.0" y2="500" stroke="rgba(230,230,234,0.12)" stroke-width="0.8"/>
+        <line x1="887.1" y1="124" x2="960.0" y2="124" stroke="rgba(230,230,234,0.12)" stroke-width="0.8"/>
+        <text x="40" y="44" fill="#E6E6EA" font-size="18" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">skala_python 개발 타임라인</text>
+        <text x="40" y="68" fill="#A1A1AA" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">2026-07-20 09:19 → 11-17 17:20 · 커밋 22건 · main 기준</text>
+        <text x="266.0" y="100" fill="#E6E6EA" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">2026-07</text>
+        <text x="300.4" y="120" fill="#A1A1AA" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">20 월</text>
+        <text x="373.3" y="120" fill="#A1A1AA" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">21 화</text>
+        <text x="446.2" y="120" fill="#A1A1AA" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">22 수</text>
+        <text x="519.1" y="120" fill="#A1A1AA" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">23 목</text>
+        <text x="592.0" y="120" fill="#A1A1AA" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">24 금</text>
+        <text x="664.9" y="120" fill="rgba(161,161,170,0.55)" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">25 토</text>
+        <text x="737.8" y="120" fill="rgba(161,161,170,0.55)" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">26 일</text>
+        <text x="810.7" y="120" fill="#A1A1AA" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">27 월</text>
+        <text x="889.1" y="100" fill="#E6E6EA" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">2026-11</text>
+        <text x="923.6" y="120" fill="#A1A1AA" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">17 화</text>
+        <text x="867.1" y="120" fill="rgba(161,161,170,0.55)" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">112일</text>
+        <text x="240" y="170" fill="#E6E6EA" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="end">수업 실습</text>
+        <text x="240" y="188" fill="#A1A1AA" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">data-project</text>
+        <rect x="311.1" y="172" width="72.8" height="18" rx="3" fill="#C9C9D1"/>
+        <line x1="314.1" y1="175" x2="314.1" y2="187" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="317.6" y1="175" x2="317.6" y2="187" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="317.8" y1="175" x2="317.8" y2="187" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="318.3" y1="175" x2="318.3" y2="187" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="332.8" y1="175" x2="332.8" y2="187" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="371.6" y1="175" x2="371.6" y2="187" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="371.7" y1="175" x2="371.7" y2="187" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="380.9" y1="175" x2="380.9" y2="187" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <rect x="927.3" y="172" width="6.0" height="18" rx="3" fill="#C9C9D1"/>
+        <line x1="930.3" y1="175" x2="930.3" y2="187" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <text x="311.1" y="166" fill="#A7A7B0" stroke="#0D1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">커밋 9건 · 07-20 → 11-17</text>
+        <text x="240" y="230" fill="#E6E6EA" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="end">Python 실습</text>
+        <text x="240" y="248" fill="#A1A1AA" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">ex01~ex05 · python_data</text>
+        <rect x="314.6" y="232" width="97.0" height="18" rx="3" fill="#C9C9D1"/>
+        <line x1="317.6" y1="235" x2="317.6" y2="247" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="332.8" y1="235" x2="332.8" y2="247" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="407.8" y1="235" x2="407.8" y2="247" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="408.6" y1="235" x2="408.6" y2="247" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <text x="314.6" y="226" fill="#A7A7B0" stroke="#0D1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">커밋 4건 · 07-20 → 07-21</text>
+        <text x="240" y="290" fill="#E6E6EA" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="end">종합실습</text>
+        <text x="240" y="308" fill="#A1A1AA" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">capstone01~03</text>
+        <rect x="329.8" y="292" width="81.8" height="18" rx="3" fill="#C9C9D1"/>
+        <line x1="332.8" y1="295" x2="332.8" y2="307" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="407.8" y1="295" x2="407.8" y2="307" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="408.6" y1="295" x2="408.6" y2="307" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <text x="329.8" y="286" fill="#A7A7B0" stroke="#0D1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">커밋 3건 · 07-20 → 07-21</text>
+        <text x="240" y="350" fill="#E6E6EA" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="end">추가 과제</text>
+        <text x="240" y="368" fill="#A1A1AA" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">advanced01 · advanced02</text>
+        <rect x="329.8" y="352" width="183.2" height="18" rx="3" fill="#C9C9D1"/>
+        <line x1="332.8" y1="355" x2="332.8" y2="367" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="380.9" y1="355" x2="380.9" y2="367" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="407.8" y1="355" x2="407.8" y2="367" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="408.8" y1="355" x2="408.8" y2="367" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="510.0" y1="355" x2="510.0" y2="367" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <rect x="936.5" y="352" width="6.0" height="18" rx="3" fill="#C9C9D1"/>
+        <line x1="939.5" y1="355" x2="939.5" y2="367" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <text x="329.8" y="346" fill="#A7A7B0" stroke="#0D1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">커밋 6건 · 07-20 → 11-17</text>
+        <text x="240" y="410" fill="#E6E6EA" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="end">SQL 실습</text>
+        <text x="240" y="428" fill="#A1A1AA" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">db01~db03</text>
+        <rect x="507.0" y="412" width="297.4" height="18" rx="3" fill="#C9C9D1"/>
+        <line x1="510.0" y1="415" x2="510.0" y2="427" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="583.6" y1="415" x2="583.6" y2="427" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="675.5" y1="415" x2="675.5" y2="427" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="801.4" y1="415" x2="801.4" y2="427" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <rect x="927.3" y="412" width="6.0" height="18" rx="3" fill="#C9C9D1"/>
+        <line x1="930.3" y1="415" x2="930.3" y2="427" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <text x="507.0" y="406" fill="#A7A7B0" stroke="#0D1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">커밋 5건 · 07-23 → 11-17</text>
+        <text x="240" y="470" fill="#E6E6EA" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="end">설정·문서</text>
+        <text x="240" y="488" fill="#A1A1AA" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">.gitignore · README</text>
+        <rect x="289.3" y="472" width="389.2" height="18" rx="3" fill="#7C7C86"/>
+        <line x1="292.3" y1="475" x2="292.3" y2="487" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="295.0" y1="475" x2="295.0" y2="487" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="314.1" y1="475" x2="314.1" y2="487" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="317.6" y1="475" x2="317.6" y2="487" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="332.8" y1="475" x2="332.8" y2="487" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="332.9" y1="475" x2="332.9" y2="487" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="371.6" y1="475" x2="371.6" y2="487" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="371.7" y1="475" x2="371.7" y2="487" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="380.9" y1="475" x2="380.9" y2="487" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="407.8" y1="475" x2="407.8" y2="487" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="510.0" y1="475" x2="510.0" y2="487" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="583.6" y1="475" x2="583.6" y2="487" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="675.5" y1="475" x2="675.5" y2="487" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <rect x="927.3" y="472" width="15.4" height="18" rx="3" fill="#7C7C86"/>
+        <line x1="930.3" y1="475" x2="930.3" y2="487" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="939.5" y1="475" x2="939.5" y2="487" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <line x1="939.8" y1="475" x2="939.8" y2="487" stroke="rgba(13,17,23,0.55)" stroke-width="1"/>
+        <text x="289.3" y="466" fill="#A7A7B0" stroke="#0D1117" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">커밋 16건 · 07-20 → 11-17</text>
+        <line x1="40" y1="528" x2="960" y2="528" stroke="rgba(230,230,234,0.1)" stroke-width="0.8"/>
+        <rect x="40" y="550" width="18" height="10" rx="2" fill="#C9C9D1" stroke="rgba(230,230,234,0.10)" stroke-width="0.6"/>
+        <text x="66" y="559" fill="#A1A1AA" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">코드·실습 파일</text>
+        <rect x="180" y="550" width="18" height="10" rx="2" fill="#7C7C86" stroke="rgba(230,230,234,0.10)" stroke-width="0.6"/>
+        <text x="206" y="559" fill="#A1A1AA" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">설정·문서</text>
+        <rect x="289" y="550" width="18" height="10" rx="2" fill="rgba(230,230,234,0.04)" stroke="rgba(230,230,234,0.10)" stroke-width="0.6"/>
+        <text x="315" y="559" fill="#A1A1AA" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">주말</text>
+        <text x="367" y="559" fill="#A1A1AA" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">눈금 하나 = 커밋 1건 · 날짜 축의 N일 = 커밋 없는 기간</text>
+        <text x="960" y="584" fill="#A1A1AA" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="end">시각은 KST · 레인은 바꾼 파일의 최상위 폴더 · 커밋 7a0aecfe 기준</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

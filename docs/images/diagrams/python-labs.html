@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python 실습의 데이터와 재사용 관계</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; background: #F7F7F8; color: #111113; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1040px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: #6B6B73; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif; font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; color: #111113; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">실습 구성 · skala_python</p>
+    <h1>Python 실습의 데이터와 재사용 관계</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="python-labs-title python-labs-desc">
+        <title id="python-labs-title">Python 실습의 데이터와 재사용 관계</title>
+        <desc id="python-labs-desc">python_data의 합성 데이터가 실습 1·2·4·5와 종합실습 2·3의 입력이 되고, 실습 2·3의 검증과 비동기 수집이 종합실습 1로, 실습 4의 정제 규칙이 종합실습 3으로 이어지는 관계.</desc>
+        <defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6B6B73"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5E4460"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2459D6"/></marker></defs>
+        <rect width="100%" height="100%" fill="#F7F7F8"/>
+        <path d="M 200,68 H 300" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 200,140 H 300" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 200,284 H 300" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 200,356 H 300" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 120,384 V 440 Q 120,448 128,448 H 680" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 540,140 H 602 Q 610,140 610,148 V 156 Q 610,164 618,164 H 680" fill="none" stroke="#5E4460" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <path d="M 540,212 H 622 Q 630,212 630,204 V 196 Q 630,188 638,188 H 680" fill="none" stroke="#5E4460" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <path d="M 540,284 H 680" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="576" y="276" width="68" height="16" rx="2" fill="#F7F7F8"/>
+        <text x="610" y="288" fill="#5E5E66" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">정제 규칙</text>
+        <rect x="310" y="440" width="180" height="16" rx="2" fill="#F7F7F8"/>
+        <text x="400" y="452" fill="#5E5E66" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">telco_churn.csv · 7천 행</text>
+        <rect x="40" y="40" width="160" height="344" rx="6" fill="#F7F7F8"/>
+        <rect x="40" y="40" width="160" height="344" rx="6" fill="rgba(107,107,115,0.1)" stroke="#5E5E66" stroke-width="1"/>
+        <text x="120" y="211" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">python_data/</text>
+        <text x="120" y="228" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">합성 데이터 · seed 42</text>
+        <rect x="300" y="40" width="240" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="300" y="40" width="240" height="56" rx="6" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="420" y="67" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">실습 1 · 스트리밍 집계</text>
+        <text x="420" y="84" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">web_logs.csv · 20만 행</text>
+        <rect x="300" y="112" width="240" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="300" y="112" width="240" height="56" rx="6" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="420" y="139" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">실습 2 · Pydantic 검증</text>
+        <text x="420" y="156" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">api_response.json · 40건</text>
+        <rect x="300" y="184" width="240" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="300" y="184" width="240" height="56" rx="6" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="420" y="211" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">실습 3 · 비동기 수집기</text>
+        <text x="420" y="228" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">모의 지연 · 60건</text>
+        <rect x="300" y="256" width="240" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="300" y="256" width="240" height="56" rx="6" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="420" y="283" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">실습 4 · pandas 정제</text>
+        <text x="420" y="300" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">sales_raw.csv · 5천 행</text>
+        <rect x="300" y="328" width="240" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="300" y="328" width="240" height="56" rx="6" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="420" y="355" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">실습 5 · Polars · DuckDB</text>
+        <text x="420" y="372" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">events_large.csv · 100만 행</text>
+        <rect x="680" y="136" width="240" height="80" rx="6" fill="#F7F7F8"/>
+        <rect x="680" y="136" width="240" height="80" rx="6" fill="rgba(94,68,96,0.08)" stroke="#5E4460" stroke-width="1"/>
+        <text x="800" y="175" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">종합실습 1 · 비동기 ETL</text>
+        <text x="800" y="192" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">수집 + 검증 · pytest 6개</text>
+        <rect x="680" y="256" width="240" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="680" y="256" width="240" height="56" rx="6" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="800" y="283" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">종합실습 3 · 리포트 자동화</text>
+        <text x="800" y="300" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">Jinja2 · loop · schedule</text>
+        <rect x="680" y="420" width="240" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="680" y="420" width="240" height="56" rx="6" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="800" y="447" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">종합실습 2 · EDA와 ML</text>
+        <text x="800" y="464" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">통계 검정 · scikit-learn</text>
+        <line x1="40" y1="512" x2="920" y2="512" stroke="rgba(17,17,19,0.1)" stroke-width="0.8"/>
+        <rect x="40" y="532" width="28" height="16" rx="3" fill="rgba(107,107,115,0.1)" stroke="#5E5E66" stroke-width="1"/>
+        <text x="76" y="545" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">공통 입력 데이터</text>
+        <rect x="202" y="532" width="28" height="16" rx="3" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="238" y="545" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">실습</text>
+        <rect x="290" y="532" width="28" height="16" rx="3" fill="rgba(94,68,96,0.08)" stroke="#5E4460" stroke-width="1"/>
+        <text x="326" y="545" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">앞 실습 두 개를 묶은 종합실습</text>
+        <line x1="534" y1="540" x2="562" y2="540" stroke="#6B6B73" stroke-width="1.2"/>
+        <text x="570" y="545" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">입력 · 재사용</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
