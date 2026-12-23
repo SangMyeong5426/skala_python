@@ -2,8 +2,7 @@ import re
 import markdown
 from pathlib import Path
 
-BASE = Path("/Users/psm/workspace/skala_python/db03_ecommerce_lab/report")
-SCREENSHOT_DIR = BASE / "screenshot"
+BASE = Path(__file__).resolve().parent
 
 report_md = (BASE / "report.md").read_text(encoding="utf-8")
 opt_md = (BASE / "optimizer_report.md").read_text(encoding="utf-8")
@@ -44,15 +43,8 @@ html_body = markdown.markdown(
     extensions=["tables", "fenced_code", "sane_lists", "toc"],
 )
 
-# --- fix image paths: screenshot/xxx.png -> file:///abs/path ---
-def fix_img(m):
-    alt, src = m.group(1), m.group(2)
-    if src.startswith("screenshot/"):
-        abs_path = (SCREENSHOT_DIR / src.split("screenshot/", 1)[1]).resolve()
-        return f'<img alt="{alt}" src="file://{abs_path}">'
-    return m.group(0)
-
-html_body = re.sub(r'<img alt="([^"]*)" src="([^"]+)"\s*/?>', fix_img, html_body)
+# 이미지는 screenshot/ 상대 경로 그대로 둔다. HTML이 같은 폴더에 있어 어느 컴퓨터에서나 열린다.
+html_body = re.sub(r'<img alt="([^"]*)" src="([^"]+)"\s*/?>', r'<img alt="\1" src="\2">', html_body)
 
 # --- full HTML document ---
 CSS = """

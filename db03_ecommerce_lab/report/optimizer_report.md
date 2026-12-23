@@ -99,13 +99,7 @@ Materialized View는 스냅샷이라 원본 데이터(`orders`, `order_items`)�
 - **자동화 수단**: `pg_cron` 확장을 이용해 `SELECT cron.schedule('refresh_mv_daily_gmv', '0 15 * * *', 'REFRESH MATERIALIZED VIEW CONCURRENTLY mv_daily_gmv');`로 스케줄링하거나, Airflow 등 외부 스케줄러에서 동일 SQL을 실행하도록 등록한다.
 - **한계**: 갱신 주기 동안(최대 24시간) 최신 주문이 리포트에 반영되지 않는다. "당일 실시간 매출"처럼 최신성이 중요한 요구(Q1)에는 MV 대신 인덱스 튜닝(Q1 방식)을 쓰고, "월별 트렌드"처럼 약간의 지연이 허용되는 리포트(Q2)에만 MV를 적용하는 것이 적절하다.
 
-| 구분 | 스크린샷 |
-|---|---|
-| MV 생성 스크립트 실행 화면 | ![mv_create](screenshot/mv_create.png) |
-| MV 조회 결과 화면 (`SELECT * FROM mv_daily_gmv ORDER BY day LIMIT 10;`) | ![mv_select](screenshot/mv_select_result.png) |
-| REFRESH 실행 화면 (선택) | ![mv_refresh](screenshot/mv_refresh.png) |
-
-*(위 3개는 아직 캡처가 없어 자리만 비워둔 상태입니다. `report/screenshot/` 폴더에 위 파일명 그대로 저장하면 자동으로 표시됩니다.)*
+MV 생성·갱신 화면은 따로 캡처하지 않았다. 생성 스크립트는 [`sql/03_queries.sql`](../sql/03_queries.sql)에 있고, MV가 적용된 결과(`Seq Scan on mv_daily_gmv`, 123행)는 3-2의 튜닝 후 `EXPLAIN ANALYZE` 캡처에서 확인할 수 있다.
 
 ---
 
