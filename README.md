@@ -4,7 +4,7 @@
 
 **SKALA Python 데이터 처리·분석과 PostgreSQL SQL 실습 모음**
 
-스트리밍 집계, 데이터 검증, 비동기 수집, 정제, 엔진 비교에서 시작해 종합실습과 SQL 튜닝까지 단계별로 실습한 결과물을 모았다
+스트리밍 집계, 데이터 검증, 비동기 수집, 데이터 정제, 처리 엔진 비교를 차례로 익히고 종합실습과 SQL 튜닝까지 이어 간 기록이다
 
 <img alt="pandas 3.0" src="https://img.shields.io/badge/pandas-3.0.3-150458?style=flat-square&logo=pandas&logoColor=white">
 <img alt="Polars 1.42" src="https://img.shields.io/badge/Polars-1.42.1-CD792C?style=flat-square&logo=polars&logoColor=white">
@@ -20,12 +20,14 @@
 
 ## 소개
 
-SKALA 교육 과정에서 진행한 Python 데이터 처리·분석 실습과 PostgreSQL SQL 실습을 모은 저장소다. 실습마다 폴더를 나누고, 폴더 README나 보고서에 실행 방법, 실행 결과 화면, 자체 평가를 적었다.
+SKALA 교육 과정에서 진행한 Python 데이터 처리·분석 실습과 PostgreSQL SQL 실습을 모은 저장소다. 앞 실습에서 익힌 방법을 뒤 실습에서 다시 쓰기도 했다. 예를 들어 종합실습 1은 실습 2의 데이터 검증과 실습 3의 비동기 수집을 ETL(추출·변환·적재) 파이프라인 하나로 묶고 pytest로 확인한 것이다.
+
+실습마다 폴더를 나누었다. Python 실습·종합실습·추가 과제는 폴더의 README에 실행 방법과 결과를, SQL 실습은 보고서에 쿼리와 설명을 적었다. 추가 과제 1을 뺀 나머지 README에는 잘된 점과 아쉬운 점도 남겼다.
 
 > [!NOTE]
 > - 수업 실습 결과물이며 운영 서비스가 아니다.
-> - 실습 1~5와 종합실습의 입력은 `python_data/generate_data.py`가 seed 42로 만든 합성 데이터다. 외부 네트워크 없이 같은 데이터를 다시 만들 수 있다.
-> - `data-project/sales_100k.csv`는 용량(GitHub 권장 50MB 초과) 때문에, 추가 과제 2의 넷플릭스 시청 기록은 개인 데이터라서 저장소에 넣지 않았다. 두 파일이 필요한 스크립트는 파일을 따로 준비해야 돈다.
+> - 실습 1·2·4·5와 종합실습 2·3의 입력은 `python_data/generate_data.py`가 seed 42로 만든 합성 데이터다. 실습 3과 종합실습 1은 스크립트 안의 모의 데이터를 쓴다. 그래서 외부 네트워크 없이 같은 데이터로 다시 실행할 수 있다.
+> - 저장소에 넣지 않은 입력 파일이 두 개 있다. `data-project/sales_100k.csv`는 GitHub 권장 용량 50MB를 넘고, 추가 과제 2의 넷플릭스 시청 기록은 개인 데이터다. 이 파일을 쓰는 스크립트는 파일을 따로 준비해야 실행된다.
 
 ## 실습 구성
 
@@ -38,17 +40,17 @@ SKALA 교육 과정에서 진행한 Python 데이터 처리·분석 실습과 Po
 | --- | --- | --- | --- |
 | Python 실습 | [`ex01_streaming_agg`](ex01_streaming_agg/) | 제너레이터로 `web_logs.csv`(20만 행)를 한 번만 순회하며 상태코드·경로·시간대·IP별 집계 | [README](ex01_streaming_agg/README.md) |
 | | [`ex02_pydantic_validation`](ex02_pydantic_validation/) | Pydantic v2 중첩 스키마로 `api_response.json`을 검증해 유효·오염 데이터 분리 | [README](ex02_pydantic_validation/README.md) |
-| | [`ex03_async_collector`](ex03_async_collector/) | asyncio + Semaphore 비동기 수집기(타임아웃, 지수 백오프 재시도, dead-letter 격리) | [README](ex03_async_collector/README.md) |
+| | [`ex03_async_collector`](ex03_async_collector/) | asyncio와 Semaphore(동시 요청 수 제한)를 쓴 비동기 수집기. 타임아웃, 간격을 늘려 가는 재시도(지수 백오프), 끝내 실패한 항목을 따로 저장하는 dead-letter 처리 | [README](ex03_async_collector/README.md) |
 | | [`ex04_pandas_cleaning`](ex04_pandas_cleaning/) | pandas로 `sales_raw.csv` 정제(타입 정규화, 결측·이상치 처리) 후 집계, Copy-on-Write 확인 | [README](ex04_pandas_cleaning/README.md) |
 | | [`ex05_polars_duckdb`](ex05_polars_duckdb/) | 같은 질의를 pandas·Polars·DuckDB로 실행해 결과 일치를 검증한 뒤 실행 시간 비교 | [README](ex05_polars_duckdb/README.md) |
-| 종합실습 | [`capstone01_async_etl`](capstone01_async_etl/) | 비동기 수집과 Pydantic 검증을 E-T-L 파이프라인으로 묶고 pytest로 검증 | [README](capstone01_async_etl/README.md) |
+| 종합실습 | [`capstone01_async_etl`](capstone01_async_etl/) | 비동기 수집과 Pydantic 검증을 ETL 파이프라인으로 묶고 pytest로 확인 | [README](capstone01_async_etl/README.md) |
 | | [`capstone02_eda_ml`](capstone02_eda_ml/) | `telco_churn.csv` 이탈 예측: EDA → 시각화 → 통계 검정 → scikit-learn Pipeline | [README](capstone02_eda_ml/README.md) |
-| | [`capstone03_automation`](capstone03_automation/) | 정제·집계 결과로 Jinja2 HTML 리포트 생성, 1회·루프·schedule 실행 모드 | [README](capstone03_automation/README.md) |
+| | [`capstone03_automation`](capstone03_automation/) | 정제·집계 결과로 Jinja2 HTML 리포트 생성. 한 번 실행, 일정 간격 반복, `schedule` 예약 실행 중에서 고른다 | [README](capstone03_automation/README.md) |
 | 추가 과제 | [`advanced01_text_rpg`](advanced01_text_rpg/) | 표준 라이브러리만 쓰는 텍스트 RPG. 밸런스 값은 `data/*.json`으로 조절 | [README](advanced01_text_rpg/README.md) |
 | | [`advanced02_netflix_analysis`](advanced02_netflix_analysis/) | 본인 넷플릭스 시청 기록 분석(pandas·Polars 교차검증, 시각화, 통계 검정, 리포트) | [README](advanced02_netflix_analysis/README.md) |
 | SQL 실습 | [`db01_academic_management`](db01_academic_management/) | 학사관리시스템 DB 설계(5개 테이블, ERD)와 DDL·DML·조회 쿼리 | [보고서](db01_academic_management/report/academic_report.md) |
 | | [`db02_campushub_join_lab`](db02_campushub_join_lab/) | JOIN, 서브쿼리, 윈도우 함수, `WITH RECURSIVE` 등 25개 문항 | [보고서](db02_campushub_join_lab/report/campushub_report.md) |
-| | [`db03_ecommerce_lab`](db03_ecommerce_lab/) | E-Commerce 스키마에서 분석 쿼리 10개의 튜닝 전후 `EXPLAIN ANALYZE` 비교, Materialized View, 옵티마이저 조사 | [보고서](db03_ecommerce_lab/report/report.md), [옵티마이저](db03_ecommerce_lab/report/optimizer_report.md) |
+| | [`db03_ecommerce_lab`](db03_ecommerce_lab/) | E-Commerce 스키마에서 분석 쿼리 10개의 튜닝 전후 `EXPLAIN ANALYZE` 비교, Materialized View(결과를 저장해 두는 뷰), DBMS별 옵티마이저 조사 | [보고서](db03_ecommerce_lab/report/report.md), [옵티마이저](db03_ecommerce_lab/report/optimizer_report.md) |
 | 수업 실습 | [`data-project`](data-project/) | 수업 실습 1~4와 Day1 종합실습 스크립트, 입력 데이터와 산출물 | [아래 표](#data-project) |
 
 ### data-project
@@ -68,7 +70,7 @@ SKALA 교육 과정에서 진행한 Python 데이터 처리·분석 실습과 Po
 
 ## 화면
 
-폴더마다 커밋된 실행 결과 화면이다.
+각 폴더에 저장한 실행 결과 화면 가운데 네 장을 골랐다.
 
 <table>
   <tr>
@@ -89,11 +91,11 @@ SKALA 교육 과정에서 진행한 Python 데이터 처리·분석 실습과 Po
   </tr>
 </table>
 
-나머지 실습(실습 1~4, 종합실습 3)의 화면은 각 폴더의 `screenshot.png`에, SQL 실습 화면은 `report/screenshots/`·`report/screenshot/`에 있다.
+나머지 실습(실습 1~4, 종합실습 3)의 화면은 각 폴더의 `screenshot.png`에, SQL 실습 화면은 db01의 `report/screenshots/`와 db03의 `report/screenshot/`에 있다.
 
 ## 데이터 모델
 
-SQL 실습은 PostgreSQL 기준이다. 실습마다 스키마가 다르다.
+SQL 실습은 모두 PostgreSQL에서 했고, 실습마다 스키마를 따로 만들었다.
 
 | 실습 | 스키마 | 표 |
 | --- | --- | --- |
@@ -104,12 +106,12 @@ SQL 실습은 PostgreSQL 기준이다. 실습마다 스키마가 다르다.
 <p align="center"><img src="db01_academic_management/report/screenshots/erd.png" alt="db01 학사관리시스템 ERD. 학과, 교수, 학생, 과목, 수강 다섯 테이블과 관계" width="90%"></p>
 <p align="center"><sub>db01 학사관리시스템 ERD(<a href="db01_academic_management/report/academic_report.md">보고서</a> 1.4절)</sub></p>
 
-db03 보고서의 튜닝 패턴 요약이다.
+db03에서 쿼리 10개를 튜닝하며 쓴 방법이다. fan-out은 1:N 조인으로 행이 불어나는 것을 말한다.
 
 | 패턴 | 해당 문항 |
 | --- | --- |
 | 인덱스 컬럼에 연산 적용 금지 → 원본 컬럼 비교 + 복합 인덱스 | Q1, Q3 |
-| 상관 서브쿼리(N+1) → 윈도우 함수로 단일 스캔 전환 | Q4, Q6, Q8 |
+| 상관 서브쿼리(N+1) → 윈도우 함수(Q4, Q6)나 `GROUP BY` 집계(Q8)로 단일 스캔 전환 | Q4, Q6, Q8 |
 | 반복 조회되는 집계를 Materialized View로 사전 계산 | Q2 |
 | 불필요한 fan-out·중복 스캔 제거(선집계, 서브쿼리 제거, UNION→CASE) | Q5, Q7, Q9 |
 | 전체 스캔 후 필터링 → 대상 집합을 먼저 좁힌 뒤 재조회 | Q10 |
@@ -118,21 +120,21 @@ db03 보고서의 튜닝 패턴 요약이다.
 
 ## 저장소 구조
 
-| 폴더 | 무엇 |
+| 폴더 | 내용 |
 | --- | --- |
 | `ex01_*` ~ `ex05_*` | Python 실습 1~5. 폴더마다 `solution.py`, `README.md`, `screenshot.png` |
 | `capstone01_*` ~ `capstone03_*` | 종합실습 1~3 |
 | `advanced01_*`, `advanced02_*` | 추가 과제 |
-| `db01_*` ~ `db03_*` | SQL 실습. `sql/`에 실행 순서대로 번호 붙은 SQL, `report/`에 보고서와 화면 |
+| `db01_*` ~ `db03_*` | SQL 실습. `sql/`에 SQL 파일, `report/`에 보고서와 결과 화면(db02는 보고서만) |
 | `data-project/` | 수업 실습 스크립트와 산출물, `requirements.txt` |
-| `python_data/` | 실습 1~5와 종합실습용 합성 데이터와 생성 스크립트 `generate_data.py` |
+| `python_data/` | 실습 1·2·4·5와 종합실습 2·3이 쓰는 합성 데이터, 생성 스크립트 `generate_data.py` |
 | `docs/images/` | 이 README의 그림. 원본 HTML은 `docs/images/diagrams/`에 있다 |
 
 루트의 `.claude/`, `.vscode/`는 편집기·도구 설정 파일이다.
 
 ## 시작하기
 
-저장소 루트에 가상환경 `.venv`를 만들고 그 안의 Python으로 실행한다. 하위 README의 실행 명령이 모두 `.venv/bin/python` 기준이다.
+저장소 루트에 가상환경 `.venv`를 만들고 그 안의 Python으로 실행한다. 하위 README의 실행 명령도 대부분 이 가상환경을 기준으로 적었다.
 
 ```bash
 git clone https://github.com/SangMyeong5426/skala_python.git
@@ -156,12 +158,12 @@ python3 -m venv .venv
 (cd advanced01_text_rpg && python3 text_rpg.py)
 ```
 
-- 결과 파일은 `output/`에 생긴다(커밋하지 않는다). 종합실습 2·3과 추가 과제 2는 스크립트 폴더 아래, 종합실습 1은 실행한 위치 아래 `output/`이다.
-- `python_data/`의 CSV·JSON은 저장소에 들어 있다. 다시 만들려면 `.venv/bin/python python_data/generate_data.py`를 실행한다. 결과 파일을 같은 폴더에 덮어쓴다.
+- 종합실습과 추가 과제 2의 결과 파일은 각 스크립트 폴더의 `output/`에 생긴다(커밋하지 않는다).
+- `python_data/`의 CSV·JSON은 저장소에 들어 있다. 다시 만들려면 `.venv/bin/python python_data/generate_data.py`를 실행한다. 같은 폴더의 기존 파일을 덮어쓴다.
 
 ### data-project
 
-입력·출력 파일을 상대 경로로 다루므로 폴더 안에서 실행한다.
+입력·출력 파일을 상대 경로로 읽고 쓰므로 폴더 안에서 실행한다.
 
 ```bash
 cd data-project
@@ -170,10 +172,10 @@ cd data-project
 
 ### SQL 실습
 
-PostgreSQL에서 파일 번호 순서대로 실행한다. 실행 위치와 주의사항은 각 SQL 파일 상단 주석에 있다.
+PostgreSQL에서 아래 순서대로 실행한다. 실행 위치와 주의사항은 각 SQL 파일 상단 주석에 있다.
 
 - `db01`: `academic_ddl.sql` 상단 주석대로 DB와 `app` 스키마를 만든 뒤 `academic_ddl.sql` → `academic_dml.sql` → `academic_query.sql`
-- `db02`: `01_role_db_setup.sql`(postgres DB에서 관리자 계정으로, 비밀번호 자리를 직접 바꿔서) → `02_schema_tables_data.sql`(`skala_db`에서) → `03_queries.sql`
+- `db02`: `01_role_db_setup.sql`(postgres DB에 관리자 계정으로 접속해, 파일 안의 비밀번호 자리를 바꾼 뒤 실행) → `02_schema_tables_data.sql`(`skala_db`에서) → `03_queries.sql`
 - `db03`: `01_schema.sql` → `02_seed.sql` → `03_queries.sql`. `citext`, `btree_gist` 확장을 쓴다(스키마 파일 주석은 PostgreSQL 14 이상을 전제로 한다).
 
 ### 실행 후 자주 막히는 곳
@@ -183,21 +185,20 @@ PostgreSQL에서 파일 번호 순서대로 실행한다. 실행 위치와 주�
 | `python_data/generate_data.py 를 먼저 실행하세요.` | 입력 CSV·JSON이 없다. `python_data/generate_data.py`를 실행한다 |
 | `Practice_3`, `광주_3반_박상명.py`가 파일을 못 찾음 | `sales_100k.csv`가 저장소에 없다. 따로 준비해 `data-project/`에 둔다 |
 | `Comprehensive_Practice_1` 실패 | Open-Meteo, Countries.dev, ip-api를 호출하므로 인터넷 연결이 필요하다 |
-| 그래프 한글이 깨짐 | 종합실습 2와 추가 과제 2는 한글 글꼴을 `AppleGothic`(macOS)으로 고정했다. 다른 OS에서는 글꼴 설정을 바꾼다 |
+| 그래프 한글이 깨짐 | 종합실습 2, 추가 과제 2, `광주_3반_박상명.py`는 한글 글꼴을 `AppleGothic`(macOS)으로 고정했다. 다른 OS에서는 글꼴 설정을 바꾼다 |
 | 추가 과제 2가 CSV를 못 찾음 | 넷플릭스 계정의 프로필 > 시청 활동 > 다운로드에서 받아 `advanced02_netflix_analysis/data/NetflixViewingHistory.csv`로 둔다 |
-| db03 보고서 빌드 실패 | `db03_ecommerce_lab/report/build_report.py`의 `BASE`가 로컬 절대 경로로 고정되어 있다. 자기 경로로 바꾼다. 빌드된 HTML·PDF(`종합실습4_보고서.*`)는 저장소에 있다 |
 
 ## 검증
 
-| 대상 | 명령 | 무엇을 검증하나 |
+| 대상 | 명령 | 확인하는 것 |
 | --- | --- | --- |
-| 종합실습 1 | `(cd capstone01_async_etl && ../.venv/bin/python -m pytest -v)` | 카테고리 소문자화, 음수 가격 거부, 유효·무효 건수, Parquet 라운드트립, 추출 id 전체 반환, 실행 요약 필드(6개) |
-| 실습 1 | `.venv/bin/python ex01_streaming_agg/solution.py` | `reduce` 집계와 `for` 루프 집계가 같은지 `assert`로 확인 |
+| 종합실습 1 | `(cd capstone01_async_etl && ../.venv/bin/python -m pytest -v)` | 테스트 6개. 카테고리 소문자 변환, 음수 가격 거부, 유효·무효 건수 합계, Parquet으로 저장한 뒤 다시 읽은 값, 요청한 id를 모두 가져오는지, 실행 요약 값 |
+| 실습 1 | `.venv/bin/python ex01_streaming_agg/solution.py` | `reduce`로 센 총 요청 수가 `for` 루프로 센 값과 같은지 `assert`로 확인 |
 | 실습 5 | `.venv/bin/python ex05_polars_duckdb/solution.py` | 세 엔진 결과가 같은지 `assert_frame_equal`로 확인한 뒤 시간을 잰다 |
 
 ## 측정 기록
 
-폴더 README에 적힌 실행 결과다. 실행 머신에 따라 시간 값은 달라진다.
+각 폴더의 `README.md`에 기록한 실행 결과다. 시간은 실행하는 컴퓨터에 따라 달라진다.
 
 | 실습 | 측정 | 값 |
 | --- | --- | --- |
@@ -209,18 +210,14 @@ PostgreSQL에서 파일 번호 순서대로 실행한다. 실행 위치와 주�
 | 종합실습 2 | 통계 검정 / 모델 | t-검정 p≈1.23e-20, 카이제곱 p≈1.32e-70 / ROC-AUC 0.632 |
 | 종합실습 3 | `--mode loop --interval 2`로 5초 실행 | 리포트 파일 3개 생성 |
 
-출처: 각 폴더의 `README.md`
-
 ## 상세 문서
 
 | 문서 | 내용 |
 | --- | --- |
-| 폴더별 `README.md`(실습 1\~5, 종합실습 1\~3, 추가 과제 1·2) | 실행 방법, 실행 결과 화면, 체크포인트 충족 여부, 잘된 점과 아쉬운 점 |
+| 폴더별 `README.md`(실습 1\~5, 종합실습 1\~3, 추가 과제 1·2) | 실행 방법과 결과. 폴더에 따라 체크포인트 충족 여부, 잘된 점과 아쉬운 점도 적었다 |
 | [`db01 보고서`](db01_academic_management/report/academic_report.md) | 요구사항, 테이블 구성, ERD, 접속 확인, 쿼리 결과 |
-| [`db02 보고서`](db02_campushub_join_lab/report/campushub_report.md) | 25개 문항의 쿼리와 결과 |
-| [`db03 보고서`](db03_ecommerce_lab/report/report.md), [`옵티마이저 조사`](db03_ecommerce_lab/report/optimizer_report.md) | 문항별 튜닝 전후 비교, DBMS별 옵티마이저 비교 |
-
-추가 과제 1 README의 실행 결과 화면은 하나로 합쳐 두었고, 나중에 나눠 올릴 예정이라고 적혀 있다.
+| [`db02 보고서`](db02_campushub_join_lab/report/campushub_report.md) | 25개 문항의 쿼리와 간단한 설명 |
+| [`db03 보고서`](db03_ecommerce_lab/report/report.md), [`옵티마이저 조사`](db03_ecommerce_lab/report/optimizer_report.md) | 문항별 튜닝 전후 비교, 조인 방식과 Materialized View 정리, DBMS별 옵티마이저 비교. 두 문서를 합친 `종합실습4_보고서`가 HTML·PDF로 같은 폴더에 있다 |
 
 `.gitignore`는 `.venv/`, `__pycache__/`, `.pytest_cache/`, `.ruff_cache/`, `.DS_Store`, 실행 산출물(`output/`, `dead_letter.json`, `advanced01_text_rpg/savegame.json`), `data-project/sales_100k.csv`, 넷플릭스 시청 기록 CSV를 제외한다.
 
@@ -232,5 +229,5 @@ PostgreSQL에서 파일 번호 순서대로 실행한다. 실행 위치와 주�
 </picture>
 
 - main 브랜치 git 기록으로 그렸다(2026-11-17 17:20, 커밋 `7a0aecfe` 기준). 커밋은 22건이고, 작성자는 모두 박상명이다.
-- 레인은 커밋이 바꾼 파일의 최상위 폴더로 나눴다. Python 실습 레인에는 `python_data`, 추가 과제 레인에는 예전 폴더 이름 `advanced_text_rpg`도 넣었다. 루트 파일(`.gitignore`, `README.md`, `.claude`, `.vscode` 등)은 설정·문서로 셌다.
+- 레인(그림의 가로줄)은 커밋이 바꾼 파일의 최상위 폴더로 나눴다. Python 실습 레인에는 `python_data`, 추가 과제 레인에는 예전 폴더 이름 `advanced_text_rpg`도 넣었다. 루트 파일(`.gitignore`, `README.md`, `.claude`, `.vscode` 등)은 설정·문서 레인에 넣었다.
 - 막대는 그 레인의 첫 커밋부터 마지막 커밋까지이고, 눈금 하나가 커밋 한 건이다. 커밋 한 건이 여러 레인을 바꾸면 레인마다 센다. 커밋이 없던 112일은 날짜 축에서 접었다.
